@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% set current = "" %}{% include "partials/tag-bar.html" %}
+{% set pages = section.pages %}{% include "partials/post-list.html" %}
+<p class="muted" id="none" hidden>No posts found with matching tags.</p>
+<script>
+  // click any tag to combine them, posts must match all
+  (() => {
+    const bar = document.querySelector(".tagbar"), boxes = document.querySelectorAll(".box[data-tags]");
+    const sel = new Set((new URLSearchParams(location.search).get("tags") || "").split(",").filter(Boolean));
+    const apply = () => {
+      document.querySelectorAll("a[data-tag]").forEach(a => a.classList.toggle("active", sel.has(a.dataset.tag)));
+      bar.querySelector(".all").classList.toggle("active", !sel.size);
+      let shown = 0;
+      boxes.forEach(b => { const t = b.dataset.tags.split(","); b.hidden = ![...sel].every(x => t.includes(x)); shown += !b.hidden; });
+      document.getElementById("none").hidden = shown > 0 || !boxes.length;
+      history.replaceState(null, "", sel.size ? "?tags=" + [...sel].map(encodeURIComponent).join(",") : location.pathname);
+    };
+    document.onclick = e => {
+      const a = e.target.closest(".tagbar a.tag, .box a.tag");
+      if (!a) return;
+      e.preventDefault();
+      if (!a.dataset.tag) sel.clear();
+      else if (!sel.delete(a.dataset.tag)) sel.add(a.dataset.tag);
+      apply();
+    };
+    apply();
+  })();
+</script>
+{% endblock %}
+{# thank you claude <3 #}

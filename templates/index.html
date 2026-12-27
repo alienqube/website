@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set blog = get_section(path="blog/_index.md") %}
+
+<div class="box intro">
+  {% if config.extra.logo %}<img class="avatar" src="{{ get_url(path=config.extra.logo) }}" alt="">{% else %}<div class="avatar"></div>{% endif %}
+  <div>
+    {{ section.content | safe }}
+    <div class="muted mirror">i2p: {% if config.extra.i2p %}{{ config.extra.i2p }}{% else %}coming soon{% endif %}</div>
+  </div>
+</div>
+
+<div class="box currently">
+  <div class="muted"><span class="prompt">$</span> now</div>
+  <table>
+    {% for c in config.extra.currently %}<tr><td class="muted">{{ c.label }}</td><td>{{ c.value }}</td></tr>{% endfor %}
+  </table>
+</div>
+
+<h2 class="section">Recent articles</h2>
+{% set pages = blog.pages[:3] %}{% include "partials/post-list.html" %}
+
+<h2 class="section">Projects I support</h2>
+{% if not config.extra.supported %}<p class="muted">There's nothing here yet.</p>{% endif %}
+<div class="grid">
+  {% for s in config.extra.supported %}
+  <a class="box support" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">
+    <span class="ic" style="--i:url('{{ get_url(path='icons/' ~ s.icon ~ '.svg') }}')"></span>
+    <span>{{ s.name }}</span>
+    <span class="tag">donated {{ s.donated }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section">Featured articles</h2>
+{% set pages = [p for p in blog.pages if p.extra.featured] %}{% include "partials/post-list.html" %}
+
+<h2 class="section">Check these sites out</h2>
+<div class="links">
+  {% for l in config.extra.links %}
+  <a class="link" href="{{ l.url }}" target="_blank" rel="noopener noreferrer">
+    <span class="link-name">{{ l.name }}</span>
+    <span class="muted">{{ l.description }}</span>
+    <span class="ic link-arrow" aria-hidden="true" style="--i:url('{{ get_url(path='icons/external-link.svg') }}')"></span>
+  </a>
+  {% endfor %}
+</div>
+
+<h2 class="section">Find me on</h2>
+<div class="socials">
+  {% for s in config.extra.socials %}
+  <a href="{{ s.url }}"{% if s.url | truncate(length=4, end="") == "http" %} target="_blank" rel="noopener noreferrer"{% endif %} title="{{ s.name }}" aria-label="{{ s.name }}" style="--i:url('{{ get_url(path='icons/' ~ s.icon ~ '.svg') }}')"></a>
+  {% endfor %}
+</div>
+{% endblock %}
+{# thank you claude <3 #}

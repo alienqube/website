@@ -1,0 +1,16 @@
+<div class="box">
+  <h3 style="margin:0">{{ p.title }}</h3>
+  <div style="margin:.4rem 0 .15rem">
+    {% if p.extra.size %}<span class="tag">{{ p.extra.size }}</span>{% endif %}
+    {% if p.extra.warning %}<span class="tag"><span class="ic" style="--i:url('{{ get_url(path='icons/warning.svg') }}')"></span>{{ p.extra.warning }}</span>{% endif %}
+  </div>
+  <p style="margin-top:0">{{ p.description }}</p>
+  {% if p.extra["warning-details"] %}<div class="warn-box"><b><span class="ic" style="--i:url('{{ get_url(path='icons/warning.svg') }}')"></span>Warning:</b> {{ p.extra["warning-details"] }}</div>{% endif %}
+  {% if p.extra.sha256 %}<div class="muted">sha256:<code style="margin-left:.25rem">{{ p.extra.sha256 }}</code></div>{% endif %}
+  <div class="card-actions">
+    {% if p.extra.download %}<a class="btn" href="{{ p.extra.download }}"><span class="ic" style="--i:url('{{ get_url(path='icons/download.svg') }}')"></span>Download</a>{% endif %}
+    {% if p.extra.magnet %}<a class="btn" href="{{ p.extra.magnet | safe }}"><span class="ic" style="--i:url('{{ get_url(path='icons/magnet.svg') }}')"></span>Magnet</a>{% endif %}
+    {% if p.extra.source %}<a class="btn" href="{{ p.extra.source }}"><span class="ic" style="--i:url('{{ get_url(path='icons/link.svg') }}')"></span>Source</a>{% endif %}
+  </div>
+</div>
+{# thank you claude <3 #}

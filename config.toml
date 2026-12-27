@@ -1,0 +1,41 @@
+base_url = "https://alienqube.net"
+title = "alienqube"
+description = "Personal site"
+# Default author for every blog post; override per post with `authors = ["..."]` in its front matter.
+author = "author"
+generate_feeds = true
+taxonomies = [{ name = "tags", feed = true }]
+
+[markdown]
+github_alerts = true          # > [!NOTE] / [!TIP] / ... callouts in posts
+
+[markdown.highlighting]
+theme = "gruvbox-dark-medium" # warm theme that suits the orange accent
+
+[extra]
+# I2P eepsite mirror, shown small under the intro on the home page. Empty = "coming soon".
+i2p = ""
+# Logo/avatar next to the intro on the home page, e.g. "img/logo.png" in static/. Empty = placeholder square.
+logo = "img/profile.jpg"
+# Shown in the "Find me on" row. `icon` = file name in static/icons/ without ".svg".
+socials = [
+  { name = "Codeberg", url = "https://codeberg.org/alienqube", icon = "codeberg" },
+  { name = "Discord", url = "https://discord.com/users/0", icon = "discord" },
+  { name = "Email", url = "/contact/", icon = "email" },
+]
+
+# "currently" panel on the home page: label / value pairs, edit freely.
+currently = [
+  { label = "distro", value = "nixos" },
+  { label = "desktop", value = "hyprland" },
+  { label = "learning", value = "rust" },
+  { label = "reading", value = "1984 by George Orwell" },
+]
+
+# "Projects I support" on the home page. `icon` = file in static/icons/ without ".svg".
+supported = []
+
+# "Links" on the home page: useful sites to share. Open in a new tab.
+links = [
+  { name = "Privacy Guides", url = "https://www.privacyguides.org/", description = "Great privacy guides and lots of useful knowledge" },
+]

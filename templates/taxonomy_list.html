@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tags</h1>
+{% for t in terms %}<a class="tag" href="{{ t.permalink }}">{{ t.name }} ({{ t.pages | length }})</a>{% endfor %}
+{% endblock %}
+{# thank you claude <3 #}

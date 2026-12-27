@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script>location.replace("{{ get_url(path='blog', trailing_slash=true) }}?tags=" + encodeURIComponent({{ term.name | json_encode | safe }}));</script>
+<h1>Tag: {{ term.name }}</h1>
+{% set current = term.name %}{% include "partials/tag-bar.html" %}
+{% set pages = term.pages %}{% include "partials/post-list.html" %}
+{% endblock %}
+{# thank you claude <3 #}

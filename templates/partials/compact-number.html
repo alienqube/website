@@ -1,0 +1,6 @@
+{#- shortens big numbers -#}
+{%- if n < 10000 -%}{{ n }}
+{%- elif n < 1000000 -%}{% set w = n // 1000 %}{% set d = (n % 1000) // 100 %}{{ w }}{% if w < 100 and d > 0 %}.{{ d }}{% endif %}k
+{%- else -%}{% set w = n // 1000000 %}{% set d = (n % 1000000) // 100000 %}{{ w }}{% if w < 100 and d > 0 %}.{{ d }}{% endif %}M
+{%- endif -%}
+{#- thank you claude <3 -#}

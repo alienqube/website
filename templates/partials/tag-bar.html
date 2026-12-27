@@ -1,0 +1,8 @@
+{# tag filter #}
+<div class="tagbar">
+  <span class="muted">Filter by tags:</span>
+  <a class="tag all{% if not current %} active{% endif %}" href="{{ get_url(path='blog') }}">all</a>
+  {% set tags = get_taxonomy(kind="tags") %}
+  {% for t in tags.items %}<a class="tag{% if t.name == current %} active{% endif %}" href="{{ t.permalink }}" data-tag="{{ t.name }}">{{ t.name }} ({{ t.pages | length }})</a>{% endfor %}
+</div>
+{# thank you claude <3 #}

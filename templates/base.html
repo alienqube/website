@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link rel="alternate" type="application/atom+xml" href="{{ get_url(path='atom.xml') }}">
+</head>
+<body>
+  <nav>
+    {% set top = current_path | default(value="/") | replace(from="/", to=" ") | trim | split(pat=" ") | first %}
+    <a class="brand" href="{{ get_url(path='/') }}">/home/{{ config.title }}</a>
+    {% if top in ["blog", "projects", "downloads", "contact"] %}<a class="here" style="--n: {{ top | length + 1 }}" href="{{ get_url(path=top) }}">{{ top }}</a>{% endif %}
+    {% for d in ["blog", "projects", "downloads", "contact"] %}
+    <a href="{{ get_url(path=d) }}"{% if top == d %} aria-current="page"{% endif %}>{{ d }}</a>
+    {% endfor %}
+  </nav>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Icons from <a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">SimpleIcons</a> and <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer">Lucide</a></footer>
+  <script>
+    // untype the previous section, then the new one types in
+    (function () {
+      var n = document.querySelector("nav"), h = n.querySelector(".here"), b = n.querySelector(".brand");
+      var s = sessionStorage.getItem("sec");
+      if (h) sessionStorage.setItem("sec", h.textContent); else sessionStorage.removeItem("sec");
+      if (!s || (h ? h.textContent === s : b.pathname !== location.pathname) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var e = document.createElement("span");
+      e.className = "here untype"; e.textContent = s; e.style.setProperty("--n", s.length + 1);
+      if (h) {
+        h.classList.add("late");
+        e.style.animation = "untype .5s steps(" + (s.length + 1) + ") forwards";
+        e.style.marginRight = "calc(-1rem - 1ch)"; // new text starts where the old one ended
+      }
+      e.onanimationend = function (a) { if (a.animationName === (h ? "untype" : "caret")) e.remove(); };
+      b.after(e);
+    })();
+  </script>
+</body>
+</html>
+{# thank you claude <3 #}

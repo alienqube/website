@@ -1,0 +1,11 @@
+{% if not pages %}<p class="muted">There's nothing here yet.</p>{% endif %}
+{% for p in pages %}
+<div class="box" data-tags="{{ p.taxonomies.tags | default(value=[]) | join(sep=',') }}">
+  <a class="post-title" href="{{ p.permalink }}">{{ p.title }}</a>
+  <div class="muted">{{ p.date | date(format="%Y-%m-%d") }} · {{ (p.authors | join(sep=", ")) or config.author }} · {{ p.reading_time }} min</div>
+  {% if p.description %}<div>{{ p.description }}</div>{% endif %}
+  {% if p.taxonomies.tags %}{% set links %}{% for t in p.taxonomies.tags %}<a class="tag" href="{{ get_taxonomy_url(kind='tags', name=t) }}" data-tag="{{ t }}">{{ t }}</a>{% endfor %}{% endset %}
+  {% if p.taxonomies.tags | length > 3 %}<div class="tagpop" tabindex="0"><span class="tag">Tags ({{ p.taxonomies.tags | length }})</span><div>{{ links | safe }}</div></div>{% else %}<div class="posttags">{{ links | safe }}</div>{% endif %}{% endif %}
+</div>
+{% endfor %}
+{# thank you claude <3 #}

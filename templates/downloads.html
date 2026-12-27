@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Downloads · {{ config.title }}{% endblock %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if not section.pages %}<p class="muted">There's nothing here yet.</p>{% endif %}
+{% for p in section.pages %}{% include "partials/download-card.html" %}{% endfor %}
+{% endblock %}
+{# thank you claude <3 #}
